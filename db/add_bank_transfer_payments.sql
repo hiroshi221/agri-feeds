@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS bank_transfer_payments (
+    bank_transfer_payment_id INT NOT NULL AUTO_INCREMENT,
+    order_id INT NOT NULL,
+    batch_id VARCHAR(32) DEFAULT NULL,
+    customer_id INT NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    reference_number VARCHAR(120) NOT NULL,
+    proof_path VARCHAR(255) DEFAULT NULL,
+    deadline_at DATETIME NOT NULL,
+    status ENUM('pending','approved','rejected','expired') NOT NULL DEFAULT 'pending',
+    rejection_reason VARCHAR(500) DEFAULT NULL,
+    reviewed_by INT DEFAULT NULL,
+    reviewed_at DATETIME DEFAULT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (bank_transfer_payment_id),
+    UNIQUE KEY uq_bank_transfer_order (order_id),
+    UNIQUE KEY uq_bank_transfer_reference (reference_number),
+    UNIQUE KEY uq_bank_transfer_batch (batch_id),
+    KEY idx_bank_transfer_status_deadline (status, deadline_at),
+    KEY idx_bank_transfer_customer (customer_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
